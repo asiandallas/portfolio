@@ -28,6 +28,7 @@ jobs:
           node-version: '20'
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -35,9 +36,15 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Add SPA fallback for GitHub Pages
         run: cp dist/index.html dist/404.html
+
+      # Lets /photography load directly with a 200 status instead of the 404 fallback
+      - name: Add page for /photography
+        run: cp dist/index.html dist/photography.html
 
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
